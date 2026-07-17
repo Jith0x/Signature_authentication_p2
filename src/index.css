@@ -1,0 +1,234 @@
+:root {
+  --bg: #0f172a;
+  --card: rgba(30, 41, 59, 0.8);
+  --accent: #6366f1;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --text: #f8fafc;
+  --text2: #94a3b8;
+  --glass: rgba(255,255,255,0.05);
+  --border: rgba(255,255,255,0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+#root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+
+/* ── Phone shell ────────────────────────────────────── */
+.phone {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  background: #000;
+  border-radius: 48px;
+  box-shadow: 0 0 0 10px #1e293b, 0 20px 60px rgba(0,0,0,0.8);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+@media (max-width: 430px) {
+  .phone { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+}
+
+/* ── Status bar ─────────────────────────────────────── */
+.status-bar {
+  height: 44px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.notch {
+  width: 120px; height: 28px;
+  background: #000;
+  border-bottom-left-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+.icons { display: flex; gap: 6px; font-size: 10px; }
+
+/* ── Loading ────────────────────────────────────────── */
+.loading-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: linear-gradient(180deg,#1e293b 0%,#0f172a 100%);
+  font-size: 15px;
+  color: var(--text2);
+}
+.loading-spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── App body ───────────────────────────────────────── */
+.app-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  padding: 16px 18px 20px;
+  gap: 12px;
+}
+.app-container::-webkit-scrollbar { display: none; }
+
+/* ── Header ─────────────────────────────────────────── */
+.header { display: flex; justify-content: space-between; align-items: flex-start; }
+h1 {
+  font-size: 24px; font-weight: 800;
+  background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.subtitle { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* ── Progress dots ──────────────────────────────────── */
+.progress-dots { display: flex; gap: 8px; justify-content: center; }
+.dot {
+  width: 32px; height: 6px;
+  border-radius: 99px;
+  background: var(--border);
+  transition: all 0.3s;
+}
+.dot.done    { background: var(--green); }
+.dot.active  { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+
+/* ── Canvas ─────────────────────────────────────────── */
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.canvas-wrapper canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.canvas-hint {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  color: #94a3b8;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+/* ── Status pill ────────────────────────────────────── */
+.status-pill {
+  padding: 9px 14px;
+  border-radius: 99px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.status-pill.ok    { border-color: var(--green); color: var(--green); }
+.status-pill.error { border-color: var(--red);   color: var(--red);   }
+.status-pill.warn  { border-color: var(--yellow); color: var(--yellow); }
+.status-pill.info  { border-color: var(--border); color: var(--text2); }
+
+/* ── Score breakdown ────────────────────────────────── */
+.score-breakdown {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text2);
+}
+.score-val { font-weight: 700; color: var(--text); }
+.score-row.total { border-top: 1px solid var(--border); padding-top: 6px; margin-top: 2px; font-weight: 700; color: var(--text); }
+.score-row.total.pass .score-val { color: var(--green); }
+.score-row.total.fail .score-val { color: var(--red); }
+
+/* ── AI model status bar ────────────────────────────── */
+.model-bar {
+  display: flex;
+  gap: 8px;
+}
+.model-chip {
+  flex: 1;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text2);
+}
+.model-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.model-status { margin-left: auto; font-weight: 700; font-size: 10px; }
+
+/* ── Storage info ───────────────────────────────────── */
+.storage-info {
+  font-size: 10px;
+  color: var(--text2);
+  text-align: center;
+  opacity: 0.6;
+  line-height: 1.4;
+}
+
+/* ── Buttons ────────────────────────────────────────── */
+.btn-row { display: flex; gap: 10px; }
+.btn {
+  flex: 1;
+  padding: 13px;
+  border: none;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary  { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #4f52e0; }
+.btn-secondary { background: var(--glass); color: var(--text); border: 1px solid var(--border); }
+.btn-secondary:hover { background: rgba(255,255,255,0.1); }
+.btn-reset {
+  background: none;
+  border: none;
+  color: var(--text2);
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+  opacity: 0.5;
+  padding: 4px;
+}
+.btn-reset:hover { opacity: 0.9; }
